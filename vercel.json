@@ -1,0 +1,37 @@
+{
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/para-saga/sw.js",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+    },
+    {
+      "source": "/para-saga/manifest.json",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "pixel-plays-ruby.vercel.app"
+        }
+      ],
+      "destination": "https://pixelplays.games/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pixelplays.games"
+        }
+      ],
+      "destination": "https://pixelplays.games/$1",
+      "permanent": true
+    }
+  ]
+}
