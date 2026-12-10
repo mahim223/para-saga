@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Para Saga">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Spend a day in an isometric Bengali neighbourhood. Serve tea, ferry neighbours, bend free kicks, duel with kites and defend the courtyard through the night.">
+  <title>Para Saga · Pixel Plays</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ghat.css">
+  <link rel="stylesheet" href="football.css">
+  <link rel="stylesheet" href="kite.css">
+  <link rel="stylesheet" href="siege.css">
+</head>
+<body class="para-saga">
+  <main id="app" aria-label="Para Saga">
+    <header class="heading">
+      <div class="eyebrow" id="chapter-label">One day in the para</div>
+      <h1 id="scene-title">Your neighbourhood</h1>
+      <div class="counters"><span>Coins <b id="coins">0</b></span><span aria-label="Chapter stars">Stars <b id="stars">0 / 15</b></span><span id="round-label">Practice</span></div>
+    </header>
+    <section id="interaction" tabindex="0" aria-label="Game controls. Tap, hold, or drag in the lower area. Keyboard: hold Space and use arrow keys, then release." aria-describedby="hint">
+      <div id="playfield"><canvas id="c" width="360" height="280" aria-label="Five places in an isometric neighbourhood."></canvas><div id="hub-hotspots" aria-label="Places in the neighbourhood" hidden></div><span id="ghat-notice" role="status" aria-live="polite"></span><span id="football-notice" role="status" aria-live="polite"></span><span id="football-float" aria-hidden="true"></span><span id="kite-notice" role="status" aria-live="polite"></span><span id="kite-float" aria-hidden="true"></span><span id="siege-notice" role="status" aria-live="polite"></span><span id="siege-float" aria-hidden="true"></span></div>
+      <div id="gesture-pad" aria-hidden="true"><span class="pad-mark">＋</span><span>tap · hold · draw a curve</span><div id="charge-track"><i id="charge-fill"></i></div></div>
+      <section id="tea-controls" aria-label="Tea stall orders and prep stations" hidden>
+        <div class="tea-cue"><span id="tea-tutorial">Tap to prep · tap at READY · tap a neighbour</span><b id="tea-time">75s</b></div>
+        <div class="tea-customers" aria-label="Customers">
+          <div class="tea-customer" role="button" tabindex="0" data-tea-customer="1" aria-label="Waiting for a customer"><span class="tea-customer-name">Neighbour 1</span><span class="tea-order"></span><span class="tea-patience"><i></i></span></div>
+          <div class="tea-customer" role="button" tabindex="0" data-tea-customer="2" aria-label="Waiting for a customer"><span class="tea-customer-name">Next arrival</span><span class="tea-order"></span><span class="tea-patience"><i></i></span></div>
+          <div class="tea-customer" role="button" tabindex="0" data-tea-customer="3" aria-label="Waiting for a customer"><span class="tea-customer-name">Next arrival</span><span class="tea-order"></span><span class="tea-patience"><i></i></span></div>
+        </div>
+        <div class="tea-stations" aria-label="Prep stations">
+          <div class="tea-station" role="button" tabindex="0" data-tea-item="black" aria-label="Black Tea: tap to prep"><span class="tea-station-title"><i class="tea-icon tea-icon-black">B</i>Black Tea</span><span class="tea-station-status">Tap to prep</span><span class="tea-meter"><i></i><b class="tea-window"></b></span></div>
+          <div class="tea-station" role="button" tabindex="0" data-tea-item="milk" aria-label="Milk Tea: tap to prep"><span class="tea-station-title"><i class="tea-icon tea-icon-milk">M</i>Milk Tea</span><span class="tea-station-status">Tap to prep</span><span class="tea-meter"><i></i><b class="tea-window"></b></span></div>
+          <div class="tea-station" role="button" tabindex="0" data-tea-item="singara" aria-label="Hot Singara: tap to prep"><span class="tea-station-title"><i class="tea-icon tea-icon-singara">S</i>Singara</span><span class="tea-station-status">Tap to prep</span><span class="tea-meter"><i></i><b class="tea-window"></b></span></div>
+        </div>
+        <span id="tea-notice" role="status" aria-live="polite"></span>
+      </section>
+      <section id="ghat-controls" aria-label="River ferry instruments and relative steering area" hidden>
+        <div class="ghat-instruments"><b id="ghat-time">90s</b><span id="ghat-hull" aria-label="3 of 3 hull marks remaining">Hull ◆◆◆</span><span id="ghat-flow">Current ↙</span></div>
+        <div class="ghat-gesture"><b id="ghat-destination">Hold still in the ring to board</b><span id="ghat-speed">Still</span><span id="ghat-tutorial">Drag to steer · centre to slow · release to coast</span><div id="ghat-dock-track" aria-hidden="true"><i id="ghat-dock-fill"></i></div><div id="ghat-rudder" aria-hidden="true"><i id="ghat-rudder-dot"></i></div></div>
+      </section>
+      <section id="football-controls" aria-label="Football kick zone and shot instruments" hidden>
+        <div class="football-instruments"><b id="football-time">90s</b><span id="football-shots">Shot 1/10</span><span id="football-wind">Wind · calm</span></div>
+        <div class="football-gesture"><b id="football-cue">Swipe up · diagonal to aim</b><span id="football-combo">Top-corner rings · +5 coin challenge</span><span id="football-tutorial">Swipe ↗ or ↖ · hook the path to curve</span><div id="football-power" aria-hidden="true"><i id="football-power-fill"></i></div><div id="football-swipe-cue" aria-hidden="true"></div></div>
+      </section>
+      <section id="kite-controls" aria-label="Kite tension and wind instruments with relative steering area" hidden>
+        <div class="kite-instruments"><b id="kite-time">90s</b><span id="kite-lives">Kites ◆◆◆</span><span id="kite-wind">Wind →</span></div>
+        <div class="kite-gesture"><b id="kite-cue">Hold for Taan · drag for Dhil</b><span id="kite-combo">No lost kite · +5 Coin challenge</span><span id="kite-tutorial">Hold to pull · drag to steer · release to rest</span><span id="kite-tension-label">Tension 25% · DHIL</span><div id="kite-tension" role="meter" aria-label="String tension. Release at 80 percent strain; the string snaps at 100 percent." aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><i id="kite-tension-fill"></i></div><div id="kite-thumb" aria-hidden="true">↔</div></div>
+      </section>
+      <section id="siege-controls" aria-label="Night courtyard slingshot controls" hidden>
+        <div class="siege-instruments"><b id="siege-time">120s</b><div class="siege-condition"><span id="siege-gate-label">Barricade 100/100</span><span id="siege-gate" role="meter" aria-label="Barricade health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="siege-gate-fill"></i></span></div><span id="siege-wave">Wave 1/5</span></div>
+        <div class="siege-gesture"><b id="siege-cue">Pull ↓ range · drag ↔ aim</b><span id="siege-combo">Keep gate intact · +5 Coins</span><span id="siege-tutorial">Pull ↓ · aim opposite ↔ · release to fire</span><div id="siege-charge" aria-hidden="true"><i id="siege-charge-fill"></i></div><div id="siege-thumb" aria-hidden="true">↧</div></div>
+      </section>
+    </section>
+    <div id="hint" role="status" aria-live="polite">Tap for sparks and 2 practice coins. Hold and drag to shape a trail.</div>
+    <nav id="chapters" aria-label="Choose a chapter"></nav>
+    <section id="hub-panel" aria-label="Selected chapter" hidden>
+      <div class="hub-description"><h2 id="selected-chapter">Morning Tea Stall</h2><p id="hub-status" role="status" aria-live="polite">Unlocked · Campaign control preview</p></div>
+      <div id="hub-actions"><button id="hub-mode" type="button" aria-pressed="false" hidden>Campaign</button><button id="play-chapter" type="button">Play Campaign</button></div>
+    </section>
+    <nav class="toolbar" id="game-toolbar" aria-label="Game actions">
+      <button id="pause" type="button">Pause</button>
+      <button id="restart" type="button">Restart</button>
+      <button id="hub" type="button" disabled>Hub</button>
+      <button id="shop" type="button">Upgrades</button>
+      <button id="mute" type="button" aria-pressed="false">Sound on</button>
+    </nav>
+    <p id="storage-note" hidden>Progress is kept for this visit; browser storage is unavailable.</p>
+  </main>
+  <dialog id="ready-dialog" aria-labelledby="ready-title">
+    <p class="eyebrow">Chapter control preview</p><h2 id="ready-title"></h2>
+    <p id="ready-description">The chapter's game is coming next. Try its gesture and particle effects in the practice yard.</p>
+    <div class="dialog-actions"><button type="button" data-action="hub">Back to hub</button><button id="ready-start" type="button" autofocus>Try controls</button></div>
+  </dialog>
+  <dialog id="pause-dialog" aria-labelledby="pause-title">
+    <h2 id="pause-title">A little breather</h2><p>The yard will wait for you.</p>
+    <div class="dialog-actions"><button type="button" data-action="hub">Hub</button><button id="resume" type="button" autofocus>Resume</button></div>
+  </dialog>
+  <dialog id="shop-dialog" aria-labelledby="shop-title">
+    <header class="shop-heading"><div><p class="eyebrow">For the whole day</p><h2 id="shop-title">The neighbourhood shop</h2></div><button id="shop-close" type="button" aria-label="Close upgrade shop">Close</button></header>
+    <p>Coins <b id="shop-coins">0</b> · Equipment carries across all five chapters.</p>
+    <div id="shop-items"></div><p id="shop-status" role="status" aria-live="polite"></p>
+    <fieldset class="settings"><legend>Make yourself comfortable</legend>
+      <button id="handedness" type="button">Right thumb</button><button id="haptics" type="button" aria-pressed="false">Haptics off</button>
+      <label>Effects <select id="quality"><option value="auto">Auto</option><option value="normal">Normal</option><option value="high">High</option></select></label>
+    </fieldset>
+  </dialog>
+  <dialog id="tea-result" aria-labelledby="tea-result-title" aria-describedby="tea-result-summary tea-result-unlock">
+    <p class="eyebrow">Morning Tea Stall</p><h2 id="tea-result-title"></h2>
+    <p id="tea-result-stars" aria-label="Round stars"></p><p id="tea-result-summary"></p>
+    <p id="tea-result-coins" role="status" aria-live="polite"></p><p id="tea-result-breakdown"></p><p id="tea-result-unlock"></p>
+    <div class="dialog-actions tea-result-actions"><button id="tea-return" type="button">Return to Hub</button><button type="button" data-action="shop">Upgrades</button><button id="tea-retry" type="button">Restart</button><button id="tea-next" type="button">Next Chapter</button></div>
+  </dialog>
+  <span id="tea-carry" aria-hidden="true" hidden></span>
+  <dialog id="ghat-result" aria-labelledby="ghat-result-title" aria-describedby="ghat-result-summary ghat-result-unlock">
+    <p class="eyebrow">Noon River Ghat Ferry</p><h2 id="ghat-result-title"></h2>
+    <p id="ghat-result-stars" aria-label="Round stars"></p><p id="ghat-result-summary"></p>
+    <p id="ghat-result-coins" role="status" aria-live="polite"></p><p id="ghat-result-breakdown"></p><p id="ghat-result-unlock"></p>
+    <div class="dialog-actions ghat-result-actions"><button id="ghat-return" type="button">Return to Hub</button><button type="button" data-action="shop">Upgrades</button><button id="ghat-retry" type="button">Restart</button><button id="ghat-next" type="button">Next Chapter</button></div>
+  </dialog>
+  <dialog id="football-result" aria-labelledby="football-result-title" aria-describedby="football-result-summary football-result-unlock">
+    <p class="eyebrow">Afternoon Street Football</p><h2 id="football-result-title"></h2>
+    <p id="football-result-stars" aria-label="Round stars"></p><p id="football-result-summary"></p>
+    <p id="football-result-coins" role="status" aria-live="polite"></p><p id="football-result-breakdown"></p><p id="football-result-unlock"></p>
+    <div class="dialog-actions football-result-actions"><button id="football-return" type="button">Return to Hub</button><button type="button" data-action="shop">Upgrades</button><button id="football-retry" type="button">Restart</button><button id="football-next" type="button">Next Chapter</button></div>
+  </dialog>
+  <dialog id="kite-result" aria-labelledby="kite-result-title" aria-describedby="kite-result-summary kite-result-unlock">
+    <p class="eyebrow">Sunset Rooftop Kite Duel</p><h2 id="kite-result-title"></h2>
+    <p id="kite-result-stars" aria-label="Round stars"></p><p id="kite-result-summary"></p>
+    <p id="kite-result-coins" role="status" aria-live="polite"></p><p id="kite-result-breakdown"></p><p id="kite-result-unlock"></p>
+    <div class="dialog-actions kite-result-actions"><button id="kite-return" type="button">Return to Hub</button><button type="button" data-action="shop">Upgrades</button><button id="kite-retry" type="button">Restart</button><button id="kite-next" type="button">Next Chapter</button></div>
+  </dialog>
+  <dialog id="siege-result" aria-labelledby="siege-result-title" aria-describedby="siege-result-summary siege-result-unlock">
+    <p class="eyebrow">Night Courtyard Siege</p><h2 id="siege-result-title"></h2>
+    <p id="siege-result-stars" aria-label="Round stars"></p><p id="siege-result-summary"></p>
+    <p id="siege-result-coins" role="status" aria-live="polite"></p><p id="siege-result-breakdown"></p><p id="siege-result-unlock"></p>
+    <div class="dialog-actions siege-result-actions"><button id="siege-return" type="button">Return to Hub</button><button type="button" data-action="shop">Upgrades</button><button id="siege-retry" type="button">Restart</button></div>
+  </dialog>
+  <noscript>Para Saga needs JavaScript enabled to draw the neighbourhood and handle your controls.</noscript>
+  <!-- Classic scripts are deliberately ordered: definitions register factories; main.js boots once. -->
+  <script src="../shell.js"></script>
+  <script src="core/config.js"></script>
+  <script src="../engine.js"></script>
+  <script src="core/save.js"></script>
+  <script src="core/economy.js"></script>
+  <script src="core/input.js"></script>
+  <script src="core/particles.js"></script>
+  <script src="core/audio.js"></script>
+  <script src="core/render.js"></script>
+  <script src="core/clock.js"></script>
+  <script src="core/hud.js"></script>
+  <script src="core/scene-manager.js"></script>
+  <script src="core/hub-navigation.js"></script>
+  <script src="stages/stub.js"></script>
+  <script src="stages/hub.js"></script>
+  <script src="stages/stage1-tea.js"></script>
+  <script src="stages/stage1-ui.js"></script>
+  <script src="stages/stage2-ghat.js"></script>
+  <script src="stages/stage2-ui.js"></script>
+  <script src="stages/stage3-football.js"></script>
+  <script src="stages/stage3-audio.js"></script>
+  <script src="stages/stage3-ui.js"></script>
+  <script src="stages/stage4-kite.js"></script>
+  <script src="stages/stage4-audio.js"></script>
+  <script src="stages/stage4-ui.js"></script>
+  <script src="stages/stage5-siege.js"></script>
+  <script src="stages/stage5-audio.js"></script>
+  <script src="stages/stage5-ui.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

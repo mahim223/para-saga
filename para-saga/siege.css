@@ -1,0 +1,53 @@
+/* The slingshot uses the page's shared pointer service and one mirrored thumb area. */
+#app[data-scene="siege"] { gap: 6px; padding-top: max(54px, calc(env(safe-area-inset-top) + 50px)); padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 24px)); }
+#app[data-scene="siege"] h1 { font-size: 18px; margin-bottom: 3px; }
+#app[data-scene="siege"] .counters { flex-wrap: wrap; gap: 3px 14px; }
+#app[data-scene="siege"] .counters > span { white-space: nowrap; }
+#app[data-scene="siege"] #interaction { min-height: 0; }
+#app[data-scene="siege"] #playfield { min-height: 280px; }
+#app[data-scene="siege"] #hint { min-height: 16px; font-size: 10px; }
+#siege-controls { width: min(100%, 480px); align-self: center; flex: 0 0 auto; padding: 4px 0; }
+.siege-instruments { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; font-variant-numeric: tabular-nums; }
+.siege-condition { display: flex; flex-direction: column; gap: 4px; width: 132px; }
+#siege-gate { display: block; height: 6px; background: #e7e5e8; }
+#siege-gate-fill { display: block; height: 100%; width: 100%; background: #a48c58; }
+#siege-controls[data-danger="true"] #siege-gate-fill { background: #ad5763; }
+#siege-controls[data-hit="true"] #siege-gate { outline: 1px solid #b27665; }
+.siege-gesture { position: relative; min-height: 120px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 8px 72px 8px 8px; text-align: right; cursor: crosshair; }
+#siege-cue { font-size: 11px; font-weight: 500; color: #69617f; }
+#siege-combo, #siege-tutorial { font-size: 10px; color: var(--muted); }
+#siege-tutorial { pointer-events: none; transition: opacity .2s; }
+#siege-controls[data-learned="true"] #siege-tutorial { opacity: 0; visibility: hidden; }
+#siege-thumb { position: absolute; right: 12px; top: 30px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px dashed #a49aaf; border-radius: 50%; font-size: 23px; color: #877a9a; pointer-events: none; }
+#siege-controls[data-holding="true"] #siege-thumb { border-style: solid; color: #9d783a; }
+#siege-charge { width: 154px; height: 3px; align-self: flex-end; background: #ece6dc; }
+#siege-charge-fill { display: block; height: 100%; width: 0; background: #ad8e54; }
+#siege-notice { position: absolute; bottom: 8px; left: 8px; right: 8px; padding: 4px; background: #fffffff2; color: #6e5d7d; text-align: center; font-size: 10px; pointer-events: none; opacity: 0; }
+#siege-float { position: absolute; top: 16%; left: 8%; right: 8%; width: fit-content; margin: auto; padding: 2px 5px; color: #90672d; background: #ffffffe8; font-size: 11px; opacity: 0; pointer-events: none; }
+#app:not([data-scene="siege"]) #siege-notice, #app:not([data-scene="siege"]) #siege-float { display: none; }
+body[data-handedness="left"] .siege-gesture { padding: 8px 8px 8px 72px; text-align: left; }
+body[data-handedness="left"] #siege-thumb { right: auto; left: 12px; }
+body[data-handedness="left"] #siege-charge { align-self: flex-start; }
+#siege-result-stars { color: #a67836; font-size: 22px; letter-spacing: .1em; }
+#siege-result-coins { color: #855f2e; font-size: 20px; animation: tea-bank .7s ease-out both; }
+.siege-result-actions { flex-wrap: wrap; justify-content: center; }
+.siege-result-actions button { flex: 1 1 110px; }
+@media (orientation: landscape) and (max-height: 580px) {
+  #app[data-scene="siege"] { grid-template-columns: minmax(360px, 1fr) 280px; grid-template-rows: auto 1fr auto; gap: 6px 12px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  #app[data-scene="siege"] .heading { grid-column: 2; grid-row: 1; z-index: 1; }
+  #app[data-scene="siege"] .heading h1 { font-size: 15px; }
+  #app[data-scene="siege"] #interaction { grid-column: 1 / 3; grid-row: 1 / 4; display: grid; grid-template-columns: subgrid; pointer-events: none; }
+  #app[data-scene="siege"] #playfield { grid-column: 1; grid-row: 1; height: 100%; min-height: 0; pointer-events: auto; }
+  #app[data-scene="siege"] #siege-controls { grid-column: 2; grid-row: 1; align-self: start; margin-top: 81px; margin-bottom: 56px; padding: 0; pointer-events: auto; }
+  #app[data-scene="siege"] .siege-gesture { min-height: 100px; gap: 4px; }
+  #app[data-scene="siege"] #siege-cue { font-size: 10px; }
+  #app[data-scene="siege"] #siege-combo, #app[data-scene="siege"] #siege-tutorial { font-size: 9px; }
+  #app[data-scene="siege"] #hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+  #app[data-scene="siege"] .toolbar { grid-column: 2; grid-row: 3; z-index: 1; }
+  #app[data-scene="siege"] .siege-instruments { flex-wrap: wrap; row-gap: 6px; }
+  #app[data-scene="siege"] #siege-wave { width: 100%; }
+  body[data-handedness="left"] #app[data-scene="siege"] { grid-template-columns: 280px minmax(360px, 1fr); }
+  body[data-handedness="left"] #app[data-scene="siege"] .heading, body[data-handedness="left"] #app[data-scene="siege"] .toolbar, body[data-handedness="left"] #app[data-scene="siege"] #siege-controls { grid-column: 1; }
+  body[data-handedness="left"] #app[data-scene="siege"] #playfield { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { #siege-tutorial { transition: none; } #siege-result-coins { animation: none; } #siege-controls[data-hit="true"] #siege-gate { outline: none; } }

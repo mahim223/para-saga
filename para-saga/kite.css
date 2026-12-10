@@ -1,0 +1,50 @@
+/* Chapter 4 composes the shared input surface and mirrors the complete thumb column. */
+#app[data-scene="kite"] { gap: 6px; padding-top: max(54px, calc(env(safe-area-inset-top) + 50px)); padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 24px)); }
+#app[data-scene="kite"] h1 { font-size: 18px; margin-bottom: 3px; }
+#app[data-scene="kite"] .counters { flex-wrap: wrap; gap: 3px 14px; }
+#app[data-scene="kite"] .counters > span { white-space: nowrap; }
+#app[data-scene="kite"] #interaction { min-height: 0; }
+#app[data-scene="kite"] #playfield { min-height: 280px; }
+#app[data-scene="kite"] #hint { min-height: 16px; font-size: 10px; }
+#kite-controls { width: min(100%, 480px); align-self: center; flex: 0 0 auto; padding: 4px 0; }
+.kite-instruments { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-variant-numeric: tabular-nums; }
+#kite-time { color: #95613c; }
+#kite-wind { color: #786983; font-size: 10px; }
+.kite-gesture { position: relative; min-height: 112px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 8px 72px 8px 8px; text-align: right; cursor: ew-resize; }
+#kite-cue { font-size: 11px; font-weight: 500; color: #795f83; }
+#kite-combo, #kite-tutorial, #kite-tension-label { font-size: 10px; color: var(--muted); }
+#kite-tutorial { pointer-events: none; transition: opacity .2s; }
+#kite-controls[data-learned="true"] #kite-tutorial { opacity: 0; visibility: hidden; }
+#kite-thumb { position: absolute; right: 12px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px dashed #b09aac; border-radius: 50%; font-size: 23px; color: #957d9e; pointer-events: none; }
+#kite-controls[data-pulling="true"] #kite-thumb { border-style: solid; color: #a46f39; }
+#kite-tension { height: 6px; width: 154px; align-self: flex-end; background: linear-gradient(to right, #eee6d8 0 80%, #d6abb1 80% 100%); position: relative; }
+#kite-tension::after { content: ''; position: absolute; right: 20%; top: -2px; height: 10px; border-left: 1px solid #a24c56; }
+#kite-tension-fill { display: block; height: 100%; width: 25%; background: #a88848; }
+#kite-controls[data-danger="true"] #kite-tension-fill { background: #ad4853; }
+#kite-controls[data-danger="true"] #kite-cue { color: #a4424e; font-weight: bold; }
+#kite-notice { position: absolute; bottom: 8px; left: 8px; right: 8px; padding: 4px; background: #fffffff2; color: #795b83; text-align: center; font-size: 10px; pointer-events: none; opacity: 0; }
+#kite-float { position: absolute; top: 17%; left: 8%; right: 8%; color: #95652c; background: #ffffffe8; width: fit-content; margin: auto; padding: 2px 5px; font-size: 11px; opacity: 0; pointer-events: none; }
+#app:not([data-scene="kite"]) #kite-notice, #app:not([data-scene="kite"]) #kite-float { display: none; }
+body[data-handedness="left"] .kite-gesture { padding: 8px 8px 8px 72px; text-align: left; }
+body[data-handedness="left"] #kite-thumb { right: auto; left: 12px; }
+body[data-handedness="left"] #kite-tension { align-self: flex-start; }
+#kite-result-stars { color: #a67836; font-size: 22px; letter-spacing: .1em; }
+#kite-result-coins { color: #855f2e; font-size: 20px; animation: tea-bank .7s ease-out both; }
+.kite-result-actions { flex-wrap: wrap; justify-content: center; }
+.kite-result-actions button { flex: 1 1 110px; }
+@media (orientation: landscape) and (max-height: 580px) {
+  #app[data-scene="kite"] { grid-template-columns: minmax(360px, 1fr) 280px; grid-template-rows: auto 1fr auto; gap: 6px 12px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  #app[data-scene="kite"] .heading { grid-column: 2; grid-row: 1; z-index: 1; }
+  #app[data-scene="kite"] .heading h1 { font-size: 15px; }
+  #app[data-scene="kite"] #interaction { grid-column: 1 / 3; grid-row: 1 / 4; display: grid; grid-template-columns: subgrid; pointer-events: none; }
+  #app[data-scene="kite"] #playfield { grid-column: 1; grid-row: 1; height: 100%; min-height: 0; pointer-events: auto; }
+  #app[data-scene="kite"] #kite-controls { grid-column: 2; grid-row: 1; align-self: center; margin-top: 40px; margin-bottom: 42px; pointer-events: auto; }
+  #app[data-scene="kite"] #hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+  #app[data-scene="kite"] .toolbar { grid-column: 2; grid-row: 3; z-index: 1; }
+  #app[data-scene="kite"] .kite-instruments { flex-wrap: wrap; }
+  #app[data-scene="kite"] #kite-wind { width: 100%; }
+  body[data-handedness="left"] #app[data-scene="kite"] { grid-template-columns: 280px minmax(360px, 1fr); }
+  body[data-handedness="left"] #app[data-scene="kite"] .heading, body[data-handedness="left"] #app[data-scene="kite"] .toolbar, body[data-handedness="left"] #app[data-scene="kite"] #kite-controls { grid-column: 1; }
+  body[data-handedness="left"] #app[data-scene="kite"] #playfield { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { #kite-tutorial { transition: none; } #kite-result-coins { animation: none; } }

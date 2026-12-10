@@ -1,0 +1,49 @@
+/* River controls extend the single-pointer surface below the scene, within either thumb's reach. */
+#app[data-scene="ghat"] { gap: 6px; padding-top: max(54px, calc(env(safe-area-inset-top) + 50px)); padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 24px)); }
+#app[data-scene="ghat"] h1 { font-size: 18px; margin-bottom: 3px; }
+#app[data-scene="ghat"] #interaction { min-height: 0; }
+#app[data-scene="ghat"] #playfield { min-height: 280px; }
+#app[data-scene="ghat"] #hint { min-height: 16px; font-size: 10px; }
+#ghat-controls { width: min(100%, 480px); align-self: center; flex: 0 0 auto; position: relative; padding: 4px 0; }
+.ghat-instruments { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-variant-numeric: tabular-nums; }
+#ghat-time { color: #516d69; }
+#ghat-hull { color: #92622e; }
+#ghat-flow { color: var(--muted); font-size: 10px; }
+.ghat-gesture { position: relative; min-height: 84px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 6px 76px 6px 8px; cursor: crosshair; text-align: right; }
+#ghat-destination { font-size: 11px; font-weight: 500; color: #466d62; }
+#ghat-speed { font-size: 10px; color: var(--muted); }
+#ghat-tutorial { font-size: 10px; color: var(--muted); pointer-events: none; transition: opacity .2s; }
+#ghat-controls[data-learned="true"] #ghat-tutorial { opacity: 0; visibility: hidden; }
+#ghat-rudder { position: absolute; right: 16px; top: 18px; border: 1px dashed #9eb6a7; width: 48px; height: 48px; border-radius: 50%; pointer-events: none; }
+#ghat-rudder::before, #ghat-rudder::after { content: ''; position: absolute; background: #d9e5db; }
+#ghat-rudder::before { width: 1px; height: 46px; left: 23px; top: 0; }
+#ghat-rudder::after { height: 1px; width: 46px; top: 23px; left: 0; }
+#ghat-rudder-dot { position: absolute; left: 19px; top: 19px; width: 8px; height: 8px; background: #638a79; border: 1px solid white; z-index: 1; }
+#ghat-dock-track { height: 3px; background: #e4e9df; width: 110px; align-self: flex-end; }
+#ghat-dock-fill { display: block; height: 100%; background: #5a896e; width: 0; }
+#ghat-notice { position: absolute; bottom: 10px; left: 8px; right: 8px; color: #88602f; text-align: center; font-size: 10px; padding: 4px; background: #fffffff0; pointer-events: none; opacity: 0; }
+#app:not([data-scene="ghat"]) #ghat-notice { display: none; }
+body[data-handedness="left"] .ghat-gesture { padding: 6px 8px 6px 76px; text-align: left; }
+body[data-handedness="left"] #ghat-rudder { left: 16px; right: auto; }
+body[data-handedness="left"] #ghat-dock-track { align-self: flex-start; }
+#ghat-result-stars { color: #9a6d29; font-size: 22px; letter-spacing: .1em; }
+#ghat-result-coins { color: #855f2e; font-size: 20px; animation: tea-bank .7s ease-out both; }
+.ghat-result-actions { flex-wrap: wrap; justify-content: center; }
+.ghat-result-actions button { flex: 1 1 110px; }
+@media (orientation: landscape) and (max-height: 580px) {
+  #app[data-scene="ghat"] { grid-template-columns: minmax(360px, 1fr) 280px; grid-template-rows: auto 1fr auto; gap: 6px 12px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  #app[data-scene="ghat"] .heading { grid-column: 2; grid-row: 1; z-index: 1; }
+  #app[data-scene="ghat"] .heading h1 { font-size: 15px; }
+  #app[data-scene="ghat"] #interaction { grid-column: 1 / 3; grid-row: 1 / 4; display: grid; grid-template-columns: subgrid; pointer-events: none; }
+  #app[data-scene="ghat"] #playfield { grid-column: 1; grid-row: 1; min-height: 0; height: 100%; pointer-events: auto; }
+  #app[data-scene="ghat"] #ghat-controls { grid-column: 2; grid-row: 1; align-self: center; margin-top: 40px; margin-bottom: 42px; pointer-events: auto; }
+  #app[data-scene="ghat"] #hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+  #app[data-scene="ghat"] .toolbar { grid-column: 2; grid-row: 3; z-index: 1; }
+  #app[data-scene="ghat"] .ghat-instruments { flex-wrap: wrap; }
+  #app[data-scene="ghat"] #ghat-flow { width: 100%; }
+  #app[data-scene="ghat"] .ghat-gesture { min-height: 100px; }
+  body[data-handedness="left"] #app[data-scene="ghat"] { grid-template-columns: 280px minmax(360px, 1fr); }
+  body[data-handedness="left"] #app[data-scene="ghat"] .heading, body[data-handedness="left"] #app[data-scene="ghat"] .toolbar, body[data-handedness="left"] #app[data-scene="ghat"] #ghat-controls { grid-column: 1; }
+  body[data-handedness="left"] #app[data-scene="ghat"] #playfield { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { #ghat-tutorial { transition: none; } #ghat-result-coins { animation: none; } }
